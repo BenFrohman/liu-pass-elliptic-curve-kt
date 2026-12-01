@@ -9,6 +9,16 @@ authors:
     orcid: "https://orcid.org/0009-0006-7068-3718"
     affiliation: "Independent Researcher, Texas, United States"
 date-released: 2026-12-01
+doi: 10.5281/zenodo.24714621
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24714621
+    description: "Zenodo record of this formalization (version DOI, reserved 1 Dec 2026)"
+  - type: doi
+    value: 10.5281/zenodo.24714620
+    description: "Zenodo concept DOI (all versions)"
+  - type: url
+    value: "https://github.com/BenFrohman/liu-pass-elliptic-curve-kt"
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/liu-pass-elliptic-curve-kt"
 keywords:
