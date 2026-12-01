@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below. The underlying equivalence is due to Liu and Pass (FOCS 2020)."
+title: "Liu–Pass-type equivalence for the algebraic time-bounded complexity of E: y^2 = x^3 + x^2 - 12 (Lean 4 formalization)"
+type: software
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    alias: B.S. Frohman
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+    affiliation: "Independent Researcher, Texas, United States"
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/BenFrohman/liu-pass-elliptic-curve-kt"
+keywords:
+  - Lean 4
+  - Mathlib
+  - elliptic curves
+  - time-bounded Kolmogorov complexity
+  - one-way functions
+references:
+  - type: conference-paper
+    title: "On One-way Functions and Kolmogorov Complexity"
+    authors:
+      - family-names: Liu
+        given-names: Yanyi
+      - family-names: Pass
+        given-names: Rafael
+    conference:
+      name: "61st IEEE Annual Symposium on Foundations of Computer Science (FOCS 2020)"
+    year: 2020
+    identifiers:
+      - type: other
+        value: "arXiv:2009.11514"

@@ -1,0 +1,21 @@
+Liu–Pass-type equivalence for the algebraic time-bounded complexity of E: y^2 = x^3 + x^2 - 12
+(Lean 4 formalization)
+Copyright (c) 2026 Benjamin Stanley Frohman
+
+This product was created by Benjamin Stanley Frohman
+(ORCID https://orcid.org/0009-0006-7068-3718), Independent Researcher, Texas, United States.
+Formalization dated 1 December 2026 (Texas).
+
+The equivalence between one-way functions and mild average-case hardness of time-bounded
+Kolmogorov complexity is due to Yanyi Liu and Rafael Pass, "On One-way Functions and
+Kolmogorov Complexity", FOCS 2020 (arXiv:2009.11514). This repository claims only the Lean
+formalization described in README.md, not the theorem.
+
+The Lean code is licensed under the Apache License, Version 2.0 (see LICENSE).
+Papers and manuscripts accompanying this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+
+If you use this work, please cite it (see CITATION.cff):
+  B. S. Frohman, Liu–Pass-type equivalence for the algebraic time-bounded complexity of
+  E: y^2 = x^3 + x^2 - 12 (Lean 4 formalization), 2026,
+  https://github.com/BenFrohman/liu-pass-elliptic-curve-kt

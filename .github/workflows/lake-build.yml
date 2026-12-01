@@ -1,0 +1,32 @@
+name: Lake build
+
+# `lake build` on every push, with the dependencies pinned in lake-manifest.json.
+# Mathlib comes from its prebuilt cache (`lake exe cache get`); it is never rebuilt from source.
+# Any build error fails the job; errors are never swallowed.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lake-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache, lake build
+        run: |
+          set -o pipefail
+          lake exe cache get
+          lake build 2>&1 | tee build.log
+      - name: No sorry in the build log
+        run: |
+          if grep -n "declaration uses 'sorry'" build.log; then
+            echo "FAIL: build log contains sorry"
+            exit 1
+          fi

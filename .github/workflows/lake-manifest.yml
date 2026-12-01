@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
+# Authors: Benjamin Stanley Frohman
+#
+# Resolves the dependencies pinned in the lakefile with `lake update` on a GitHub runner
+# and uploads the resulting lake-manifest.json, so the lock file comes from Lake itself
+# and is never written by hand. Runs when the lakefile or toolchain changes, or on demand.
+name: Lake manifest
+
+on:
+  push:
+    paths:
+      - 'lakefile.lean'
+      - 'lakefile.toml'
+      - 'lean-toolchain'
+      - '.github/workflows/lake-manifest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: lake update (resolve pinned dependencies)
+        run: |
+          set -o pipefail
+          lake --version
+          lake update 2>&1 | tail -40
+          test -f lake-manifest.json
+          sha256sum lake-manifest.json
+          git status --short -- lake-manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lake-manifest
+          path: lake-manifest.json
