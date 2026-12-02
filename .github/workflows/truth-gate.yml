@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
 name: Truth gate
 on:
   push:
@@ -12,4 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify truth-gate.lock.json
-        run: python3 scripts/verify_truth_gate.py
+        run: python3 scripts/verify_truth_gate.py --require-approved

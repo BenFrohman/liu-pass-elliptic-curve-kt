@@ -10,8 +10,7 @@ import sys
 from pathlib import Path
 
 COPY = """/-
-Copyright (c) {year} Benjamin Stanley Frohman. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) {year} Benjamin Stanley Frohman. Released under Apache 2.0 license.
 Authors: Benjamin Stanley Frohman
 -/"""
 

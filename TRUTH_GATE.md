@@ -25,9 +25,9 @@ sha256 in `truth-gate.lock.json`.
 Not claimed, as in the paper: that a one-way function exists; anything about P and NP;
 anything about Ш(E/ℚ)[2]; the asymptotic Liu–Pass theorem without the named hypotheses.
 
-**Status: the transcription awaits the author's approval** (`"approved": false`). Until
-Benjamin Stanley Frohman approves `paper_claim`, nothing here is a certified statement of the
-paper. The readings of informal phrases are listed in the module docstring of
+**Status: approved** by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for
+your entire plan"); `truth-gate.lock.json` has `"approved": true` and the Truth gate workflow runs
+`scripts/verify_truth_gate.py --require-approved`. The readings of informal phrases are listed in the module docstring of
 `LiuPass/Semantics.lean`.
 
 Never change a locked statement to make it pass. A change to `paper_claim` needs the author's
