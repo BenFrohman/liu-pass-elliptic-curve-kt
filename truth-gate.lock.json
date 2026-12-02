@@ -1,0 +1,35 @@
+{
+  "repo": "BenFrohman/liu-pass-elliptic-curve-kt",
+  "lock_file": "LiuPass/Semantics.lean",
+  "paper": {
+    "title": "A Lean 4 Formalization of a Liu–Pass-type Equivalence for the Algebraic Time-Bounded Complexity of E: y^2 = x^3 + x^2 - 12",
+    "zenodo_draft": "24732147",
+    "files": {
+      "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "6b1c0bc9632fe1e232e1dd7cc4bf9b2696670b0d08250a2a54ee9d54ad644649",
+      "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "2269d81ef4bdb97a7949fddaf640fd427e0716a4c2610cf08f720fea8f54415c"
+    }
+  },
+  "locked_statements": {
+    "Theorem 1 (Section 2)": {
+      "paper_side": "LiuPass.Semantics.paper_thm1",
+      "lean": "LiuPass.algebraicKt_mildlyHard_iff_oneWay_E",
+      "quote": "Let $F$ be a field, $G\\in E(F)$, $n\\ge 1$, $M$ a \\texttt{Model} on"
+    },
+    "Theorem 3 (Section 3)": {
+      "paper_side": "LiuPass.Semantics.paper_thm3",
+      "lean": "LiuPass.Asymptotic.ec_weakOWF_iff_mildlyHardKt",
+      "quote": "For base points $G_{n}\\in E(F_{n})$ and $\\phiE,n(k)=[k]G_{n}$, and for a"
+    }
+  },
+  "correspondence_theorem": "LiuPass.Semantics.intended_correspondence",
+  "not_claimed": [
+    "existence of one-way functions",
+    "P versus NP",
+    "Sha(E/Q)[2]",
+    "the asymptotic Liu-Pass theorem without the named hypothesis structures"
+  ],
+  "approved": false,
+  "approved_by": null,
+  "approved_on": null,
+  "note": "Written by an agent. Not approved. Only Benjamin Stanley Frohman may set approved to true."
+}

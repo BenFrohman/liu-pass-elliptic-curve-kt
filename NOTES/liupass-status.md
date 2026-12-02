@@ -28,8 +28,9 @@ about P vs NP. The rank-0 / Sha[2] status of `E` is not used (and is not proved 
 - `Kᵗ` is not constant: `Kt_valModel_G₇ : Kᵗ(G₇) = 1`.
 
 ## Truth Gate
-`LiuPass/Semantics.lean` is a DRAFT: `paper_claim` transcribes an agent-written English
-statement, not an approved paper. No lock, no sha256, no approval: the gate is red.
+`LiuPass/Semantics.lean` locks Theorems 1 and 3 of the paper in `paper/` (sha256 in
+`truth-gate.lock.json`), with independent paper-side definitions and a correspondence proved
+from translation lemmas. The lock is NOT approved (`"approved": false`); see `TRUTH_GATE.md`.
 
 ## Asymptotic statement (`LiuPass/Asymptotic.lean`)
 Conditional on the named hypothesis structures `KtHeuristicFromInverter`,
