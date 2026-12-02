@@ -33,8 +33,8 @@ $E\colon y^{2}=x^{3}+x^{2}-12$}
 \author{Benjamin Stanley Frohman\\
 \texttt{ORCID: 0009-0006-7068-3718}\\
 Independent Researcher, Texas, United States}
-\date{1 December 2026 (Texas)\\
-Version 1.1, DOI: \href{https://doi.org/10.5281/zenodo.24730545}{10.5281/zenodo.24730545}}
+\date{2 December 2026 (Texas)\\
+Version 1.1.1, DOI: \href{https://doi.org/10.5281/zenodo.24732147}{10.5281/zenodo.24732147}}
 
 \begin{document}
 \emergencystretch=3em\tolerance=2000
@@ -67,11 +67,10 @@ and are not declared as axioms
 \texttt{LiuPass/Asymptotic.lean}, lines 227--232). Vacuity results show that
 those hypotheses carry most of the content.
 
-This preprint was written for this Zenodo record; the
-repository at the cited commit does not itself contain a paper file. The
-Semantics lock in \texttt{LiuPass/Semantics.lean} is an unapproved draft:
-there is no \texttt{truth-gate.lock.json} and no author-approved
-\texttt{paper\_claim}. The Truth Gate is therefore red.
+The Semantics lock \texttt{LiuPass/Semantics.lean} transcribes Theorems~1
+and~3 with independently written paper-side definitions and proves their
+correspondence with the Lean statements; \texttt{truth-gate.lock.json} pins
+this paper's SHA-256 and records the author's approval (2 December 2026).
 \end{abstract}
 
 \noindent
@@ -273,14 +272,20 @@ composition, and the unconditional implication
 
 \texttt{LiuPass/Semantics.lean} defines \texttt{formal\_claim} as the
 proposition proved by \texttt{algebraicKt\allowbreak\_mildlyHard\allowbreak\_iff\allowbreak\_oneWay\allowbreak\_E}, and
-an independently written \texttt{paper\_claim}, together with a theorem
-\texttt{intended\_correspondence}. The file itself states that this is a
-draft: the English statement was written by an agent, there is no paper
-file and no SHA-256 in the lock sense, there is no author approval, and
-there is no \texttt{truth-gate.lock.json}. The Truth Gate is red until the
-author approves a transcription. This note does not treat that
-correspondence as an approved lock, and it does not claim that the
-Truth Gate has passed.
+\texttt{ec\_weakOWF\_iff\_mildlyHardKt}, an independently written
+\texttt{paper\_claim} (Theorems~1 and~3 of this paper, with the paper's own
+definitions of $E$, $\phiE$, $\Kt$, the seed counts, one-wayness, gap
+hardness, uniform probability, polynomial bounds, success probabilities and
+the hypothesis structures), and a theorem \texttt{intended\_correspondence}
+proving \texttt{formal\_claim}${}\leftrightarrow{}$\texttt{paper\_claim}
+by translating counts, thresholds and hypothesis structures (not by
+\texttt{Iff.rfl}). Both sides use the primitives named in this paper:
+\texttt{Model}, the family, inverter and heuristic records, and the
+abstract PPT predicates of \texttt{PPTModel}; the lock cannot detect an
+error inside those primitives. The paper file and its SHA-256 are pinned in
+\texttt{truth-gate.lock.json}, which the author approved on 2 December
+2026; the Truth gate workflow checks it with
+\texttt{scripts/verify\_truth\_gate.py --require-approved}.
 
 \section{Official CI certificate}
 

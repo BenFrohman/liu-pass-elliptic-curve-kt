@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
 Authors: Benjamin Stanley Frohman
 -/
 
@@ -15,9 +14,9 @@ The semantics lock between the paper and the Lean development.
 Paper (Zenodo draft 24732147, version 1.1.1):
 
 * `paper/Frohman-LiuPass-algebraic-Kt-formalization.tex`, sha256
-  `6b1c0bc9632fe1e232e1dd7cc4bf9b2696670b0d08250a2a54ee9d54ad644649`;
+  `9812c54014647b3cf1243969bc2290927a04b5452ec679e945df4952f0c08e0d`;
 * `paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf`, sha256
-  `2269d81ef4bdb97a7949fddaf640fd427e0716a4c2610cf08f720fea8f54415c`.
+  `d2f8c052051ec06ea96b1aeeb5f420253599fa2cc124824cfe85167493bb800e`.
 
 `paper_claim` transcribes Theorem 1 (Section 2) and Theorem 3 (Section 3) of the paper, with
 every hypothesis explicit, using its own definitions in `LiuPass.Semantics.Paper`, written
@@ -48,8 +47,8 @@ Reading of the paper's words where the prose is not formal (recorded for the aut
   such that every PPT inverter (heuristic) succeeds with probability at most `1 − 1/q(n)` for
   all `n ≥ n₀`.
 
-**The transcription awaits the author's approval** (`truth-gate.lock.json`,
-`"approved": false`).
+**Approved** by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your entire
+plan"); `truth-gate.lock.json` has `"approved": true`. Paper version 1.1.1.
 -/
 
 namespace LiuPass.Semantics

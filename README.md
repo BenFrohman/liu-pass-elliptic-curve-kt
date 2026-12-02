@@ -57,7 +57,7 @@ the equivalence is false without them (`equivalence_fails_without_hypotheses`), 
 the concrete family on `E(𝔽₇)`.
 
 Not used: isogenies, the rank of `E`. The statement-to-English lock in `LiuPass/Semantics.lean`
-is a **draft, not approved** by the author.
+was approved by the author on 2 December 2026 (`truth-gate.lock.json`).
 
 ## Files
 
@@ -68,7 +68,7 @@ is a **draft, not approved** by the author.
 | `LiuPass/CurveE.lean` | `E : y² = x³ + x² − 12`, `Δ = −61440`, `φ_E`, injectivity, `G₇ = (6,3) ∈ E(𝔽₇)` |
 | `LiuPass/AlgebraicKt.lean` | finite main theorem for `E` and its one-way corollaries |
 | `LiuPass/Vacuity.lean` | non-vacuity checks for the finite theorem |
-| `LiuPass/Semantics.lean` | Semantics lock of Theorems 1 and 3 (unapproved; see `TRUTH_GATE.md`) |
+| `LiuPass/Semantics.lean` | Semantics lock of Theorems 1 and 3 (approved; see `TRUTH_GATE.md`) |
 | `LiuPass/Asymptotic.lean` | asymptotic conditional statement |
 | `LiuPass/AsymptoticVacuity.lean` | how much the asymptotic hypotheses carry |
 
