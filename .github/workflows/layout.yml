@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Fails if lean-toolchain, the lakefile or lake-manifest.json is missing or inconsistent:
+# the manifest's Mathlib rev must match the lakefile require, and Mathlib at that rev must
+# use exactly the toolchain pinned in lean-toolchain.
+name: Layout
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: lean-toolchain, lakefile and lake-manifest.json present and consistent
+        run: python3 scripts/lean_ci.py layout
