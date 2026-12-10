@@ -1,6 +1,6 @@
 # liu-pass-elliptic-curve-kt
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24714621.svg)](https://doi.org/10.5281/zenodo.24714621) [![Kernel certificate](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/kernel-certificate.yml) [![Lake build](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lake-build.yml/badge.svg?branch=main)](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lake-build.yml) [![Lean header](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lean-header.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24732147.svg)](https://doi.org/10.5281/zenodo.24732147) [![Kernel certificate](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/kernel-certificate.yml) [![Lake build](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lake-build.yml/badge.svg?branch=main)](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lake-build.yml) [![Lean header](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/workflows/lean-header.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
 Lean 4 / Mathlib formalization of a **Liu–Pass-type equivalence** between one-wayness and mild
 average-case hardness of an algebraic time-bounded complexity `Kᵗ_φ`, for the point-generation
@@ -92,7 +92,7 @@ lake exe cache get && lake build
 ## License and citation
 
 Lean code: Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Papers: CC BY 4.0.
-Cite via [CITATION.cff](CITATION.cff). Zenodo DOI: [10.5281/zenodo.24714621](https://doi.org/10.5281/zenodo.24714621)
+Cite via [CITATION.cff](CITATION.cff). Zenodo DOI: [10.5281/zenodo.24732147](https://doi.org/10.5281/zenodo.24732147)
 (concept DOI, all versions: [10.5281/zenodo.24714620](https://doi.org/10.5281/zenodo.24714620)).
 The DOI is reserved; it resolves once the Zenodo record is published.
 
