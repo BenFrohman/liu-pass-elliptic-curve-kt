@@ -94,9 +94,9 @@ lake exe cache get && lake build
 Lean code: Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Papers: CC BY 4.0.
 Cite via [CITATION.cff](CITATION.cff). Zenodo DOI: [10.5281/zenodo.24732147](https://doi.org/10.5281/zenodo.24732147)
 (concept DOI, all versions: [10.5281/zenodo.24714620](https://doi.org/10.5281/zenodo.24714620)).
-The DOI is reserved; it resolves once the Zenodo record is published.
+Version history: v1.1.1 10.5281/zenodo.24732147 (current); v1.0 10.5281/zenodo.24714621 (superseded).
 
 > B. S. Frohman, *Liu–Pass-type equivalence for the algebraic time-bounded complexity of
-> E: y² = x³ + x² − 12 (Lean 4 formalization)*, 2026. doi:10.5281/zenodo.24714621
+> E: y² = x³ + x² − 12 (Lean 4 formalization)*, 2026. doi:10.5281/zenodo.24732147 (v1.1.1)
 
 Copyright (c) 2026 Benjamin Stanley Frohman ([ORCID 0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)), Independent Researcher, Texas, United States.

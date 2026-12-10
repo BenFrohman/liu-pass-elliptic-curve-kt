@@ -13,7 +13,7 @@ doi: 10.5281/zenodo.24732147
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24714621
-    description: "Zenodo record of this formalization (version DOI, reserved 1 Dec 2026)"
+    description: "Zenodo record of version 1.0 of this formalization (superseded by v1.1.1, 10.5281/zenodo.24732147)"
   - type: doi
     value: 10.5281/zenodo.24714620
     description: "Zenodo concept DOI (all versions)"
