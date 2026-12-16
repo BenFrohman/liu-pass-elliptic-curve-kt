@@ -27,7 +27,7 @@ indexes families …" and Definition 2). It never mentions `formal_claim`.
 `∃ n₀`, conversion between hypothesis structures and existential hypotheses), not `Iff.rfl`.
 
 Shared primitives, used by name in the paper: the data types `Model` (Section 2, "A `Model`
-S (`LiuPass/Model.lean`, lines 25–39)"), and `Asymptotic.Family`, `Asymptotic.ecFamily`,
+S (`LiuPass/Model.lean`, lines 24–38)"), and `Asymptotic.Family`, `Asymptotic.ecFamily`,
 `Asymptotic.Inverter`, `Asymptotic.Heuristic`, `Asymptotic.PPTModel` (Section 3).
 
 Excluded, because the paper excludes them (Section 1, "Credit and scope"): "Nothing in the
@@ -47,8 +47,7 @@ Reading of the paper's words where the prose is not formal (recorded for the aut
   such that every PPT inverter (heuristic) succeeds with probability at most `1 − 1/q(n)` for
   all `n ≥ n₀`.
 
-**Approved** by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your entire
-plan"); `truth-gate.lock.json` has `"approved": true`. Paper version 1.1.2.
+**Locked** (2026-12-02); `truth-gate.lock.json` has `"locked": true`. Paper version 1.1.2.
 -/
 
 namespace LiuPass.Semantics
