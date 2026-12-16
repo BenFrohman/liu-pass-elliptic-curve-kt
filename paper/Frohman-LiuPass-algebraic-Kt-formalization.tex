@@ -52,19 +52,19 @@ This note claims only the formalization. It does not claim that one-way
 functions exist, and it makes no claim about $\mathrm{P}$ versus $\mathrm{NP}$.
 
 The formalization, in the public repository
-\href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/tree/0c8783ab7723cec52a519dcdb098bc3e339115e6}{\texttt{BenFrohman/liu-pass-elliptic-curve-kt}}
-at commit \path{0c8783ab7723cec52a519dcdb098bc3e339115e6}, contains two
+\href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/tree/7f0ec0872d3a4044b319dfca61c4a401a1331f6d}{\texttt{BenFrohman/liu-pass-elliptic-curve-kt}}
+at commit \path{7f0ec0872d3a4044b319dfca61c4a401a1331f6d}, contains two
 machine-checked statements. The first is a finite, non-asymptotic analogue:
 for algorithm classes closed under two explicit reductions, gap search for
 the algebraic complexity $\Kt_{\phiE}$ is mildly hard at a counting threshold
 if and only if $\phiE$ is one-way at that threshold
 (\texttt{LiuPass.algebraicKt\_mildlyHard\_iff\_oneWay\_E},
-\texttt{LiuPass/AlgebraicKt.lean}, lines 29--34). The second is an asymptotic
+\texttt{LiuPass/AlgebraicKt.lean}, lines 28--33). The second is an asymptotic
 statement conditional on named hypothesis structures standing in for the HILL
 construction, Yao amplification, and PPT closure, which are not in Mathlib
 and are not declared as axioms
 (\texttt{LiuPass.Asymptotic.ec\_weakOWF\_iff\_mildlyHardKt},
-\texttt{LiuPass/Asymptotic.lean}, lines 227--232). Vacuity results show that
+\texttt{LiuPass/Asymptotic.lean}, lines 226--231). Vacuity results show that
 those hypotheses carry most of the content.
 
 The Semantics lock \texttt{LiuPass/Semantics.lean} transcribes Theorems~1
@@ -96,7 +96,7 @@ with file and line numbers. Identifiers are the Lean names.
 
 \section{The finite equivalence}
 
-A \texttt{Model} $S$ (\texttt{LiuPass/Model.lean}, lines 25--39) is a
+A \texttt{Model} $S$ (\texttt{LiuPass/Model.lean}, lines 24--38) is a
 deterministic, step-bounded machine model whose programs output seeds in
 $S$. It is required to contain, for every seed, a print program of bounded
 size and running time. For a map $\varphi\colon S\to Y$, the algebraic
@@ -106,19 +106,19 @@ time-bounded complexity is
   \;=\;
   \min\bigl\{\lvert\pi\rvert : \pi\text{ halts within $t$ steps with a seed $s$ such that }\varphi(s)=y\bigr\}
 \]
-(\texttt{LiuPass.Kt}, \texttt{LiuPass/Model.lean}, lines 47--49). This is the
+(\texttt{LiuPass.Kt}, \texttt{LiuPass/Model.lean}, lines 46--48). This is the
 length of the shortest $t$-time description of $y$ \emph{through a seed of
 $\varphi$}, not the classical time-bounded Kolmogorov complexity of a
 uniform string.
 
 On the Weierstrass curve $E\colon y^{2}=x^{3}+x^{2}-12$ over a field $F$
-(\texttt{LiuPass.curveE}; \texttt{LiuPass/CurveE.lean}, lines 27--28), with
+(\texttt{LiuPass.curveE}; \texttt{LiuPass/CurveE.lean}, lines 26--27), with
 Mathlib's group law on $E(F)$, the point-generation map on seeds
 $k\in\{0,\ldots,n-1\}$ is $\phiE(k)=[k]G$
-(\texttt{LiuPass.phiE}, lines 41--44 of the same file).
+(\texttt{LiuPass.phiE}, lines 40--43 of the same file).
 
 One-wayness and mild hardness are defined by counting seeds, not by
-asymptotic probability (\texttt{LiuPass/Equivalence.lean}, lines 52--58):
+asymptotic probability (\texttt{LiuPass/Equivalence.lean}, lines 51--57):
 \texttt{OneWay} $\varphi$ $\Acal$ $m$ means that no inverter $A\in\Acal$
 inverts $\varphi$ on $m$ or more seeds;
 \texttt{MildlyHardKt} $M$ $\varphi$ $t$ $g$ $\Wcal$ $m$ means that no
@@ -126,10 +126,10 @@ algorithm $W\in\Wcal$ solves the additive-gap search problem for
 $\Kt_{\varphi}$ (output a $t$-time description of $\varphi(s)$ of size at
 most $\Kt_{\varphi}(\varphi(s))+g$) on $m$ or more seeds. The two reductions
 are elementary: \texttt{toInverter} runs a found description for $t$ steps,
-and \texttt{toSolver} prints an inverted seed (lines 60--66).
+and \texttt{toSolver} prints an inverted seed (lines 59--65).
 
 \begin{theorem}[\texttt{LiuPass.algebraicKt\_mildlyHard\_iff\_oneWay\_E},
-\texttt{LiuPass/AlgebraicKt.lean}, lines 29--34]
+\texttt{LiuPass/AlgebraicKt.lean}, lines 28--33]
 Let $F$ be a field, $G\in E(F)$, $n\ge 1$, $M$ a \texttt{Model} on
 $\mathrm{Fin}\,n$, and $t,g,m\in\mathbb{N}$ with $M.\mathtt{printTime}\le t$
 and $M.\mathtt{printSize}\le g$. Let $\Acal$ be a class of inverters and
@@ -164,7 +164,7 @@ supplies these predicates. \texttt{StrongOWF}, \texttt{WeakOWF} and
 $\Kt$ measured on samples $\varphi_n(s)$ for $s$ uniform (and the heuristic's
 random bits), at the family's fixed time bound $t(n)$, rather than on
 uniform strings as in Liu and Pass, and with \texttt{Negligible} and
-\texttt{IsPoly} as real-valued propositions (lines 75--78 and 108--126).
+\texttt{IsPoly} as real-valued propositions (lines 74--77 and 107--125).
 
 Mathlib does not contain the HILL construction (one-way function implies
 pseudorandom generator), Yao's weak-to-strong amplification, or a model of
@@ -175,23 +175,23 @@ as axioms.
 \begin{definition}[Hypothesis structures, \texttt{LiuPass/Asymptotic.lean}]
 \hfill
 \begin{itemize}
-\item \texttt{KtHeuristicFromInverter} (lines 130--134): every PPT inverter
+\item \texttt{KtHeuristicFromInverter} (lines 129--133): every PPT inverter
   yields a PPT $\Kt$ heuristic whose failure probability is at most
   $\mathrm{loss}(n)$ times the inverter's. This hypothesis stands in for
   the inversion-based computation of $\Kt$ in Liu and Pass; it is not
   proved here.
-\item \texttt{InverterFromKtHeuristic} (lines 139--143): every PPT $\Kt$
+\item \texttt{InverterFromKtHeuristic} (lines 138--142): every PPT $\Kt$
   heuristic yields a PPT inverter whose failure probability is at most
   $\mathrm{loss}(n)$ times the heuristic's. The Lean docstring identifies
   this with the HILL generator, the $\Kt$ distinguisher, and PPT closure of
   that reduction.
-\item \texttt{Amplification} (lines 146--149): a weak one-way family yields
+\item \texttt{Amplification} (lines 145--148): a weak one-way family yields
   a strong one (Yao).
 \end{itemize}
 \end{definition}
 
 \begin{theorem}[\texttt{LiuPass.Asymptotic.ec\_weakOWF\_iff\_mildlyHardKt},
-\texttt{LiuPass/Asymptotic.lean}, lines 227--232]
+\texttt{LiuPass/Asymptotic.lean}, lines 226--231]
 For base points $G_{n}\in E(F_{n})$ and $\phiE,n(k)=[k]G_{n}$, and for a
 \texttt{PPTModel} $P$ on the corresponding family, if $R_{1}$ is a
 \texttt{KtHeuristicFromInverter} and $R_{2}$ is an
@@ -207,11 +207,11 @@ The same file also proves, under the same two reductions and
 \texttt{Amplification}, that mild $\Kt$ hardness of the original family
 yields a strong one-way family on the amplified family $\mathtt{Amp.fam}'$
 against $\mathtt{Amp.P}'$, not on $\phiE$ itself
-(\texttt{strongOWF\_of\_mildlyHardKt}, lines 209--212); that a strong
+(\texttt{strongOWF\_of\_mildlyHardKt}, lines 208--211); that a strong
 one-way $\varphi$ makes $\Kt_{\varphi}$ mildly hard, using only $R_{2}$
-(\texttt{mildlyHardKt\_of\_strongOWF}, lines 215--222); and, with no
+(\texttt{mildlyHardKt\_of\_strongOWF}, lines 214--221); and, with no
 hypothesis structure, that strong one-wayness implies weak one-wayness
-(\texttt{StrongOWF.weak}, lines 196--206). What the kernel checks in the
+(\texttt{StrongOWF.weak}, lines 195--205). What the kernel checks in the
 conditional direction, beyond these compositions, is the polynomial-loss
 bookkeeping (\texttt{transfer}, \texttt{IsPoly.mul}).
 
@@ -221,27 +221,27 @@ The formalization includes explicit checks that the hypotheses are not
 vacuous, and that they are necessary.
 
 On $E(\mathbb{F}_{7})$, with the concrete base point $G_{7}=(6,3)$
-(\texttt{LiuPass.G₇}, \texttt{LiuPass/CurveE.lean}, lines 66--67) and a
+(\texttt{LiuPass.G₇}, \texttt{LiuPass/CurveE.lean}, lines 65--66) and a
 model whose programs are seeds (\texttt{LiuPass.Vacuity.valModel}):
 
 \begin{itemize}
 \item The print-time and print-size hypotheses of the finite theorem are
   satisfiable.
 \item $\Kt_{\phiE}(G_{7})=1$, so $\Kt$ is not a constant
-  (\texttt{Kt\_valModel\_G₇}, \texttt{LiuPass/Vacuity.lean}, lines 38--55).
+  (\texttt{Kt\_valModel\_G₇}, \texttt{LiuPass/Vacuity.lean}, lines 37--54).
 \item Both sides of the finite equivalence can be true: $\phiE$ is one-way
   against constant inverters at threshold~$2$
-  (\texttt{oneWay\_const}, lines 90--98), and the corresponding constant
+  (\texttt{oneWay\_const}, lines 89--97), and the corresponding constant
   solvers make gap search mildly hard at the same threshold
-  (\texttt{mildlyHardKt\_const}, lines 101--103).
+  (\texttt{mildlyHardKt\_const}, lines 100--102).
 \item Both sides can be false: $\phiE$ is not one-way against the class of
-  all functions at threshold~$1$ (\texttt{not\_oneWay\_univ}, lines 72--73).
+  all functions at threshold~$1$ (\texttt{not\_oneWay\_univ}, lines 71--72).
 \item Without the closure hypotheses the equivalence is false
-  (\texttt{closure\_needed}, lines 63--69).
+  (\texttt{closure\_needed}, lines 62--68).
 \end{itemize}
 
 For the asymptotic statement, \texttt{LiuPass/AsymptoticVacuity.lean}
-records, in the Lean module comment (lines 15--20), that up to a polynomial
+records, in the Lean module comment (lines 14--19), that up to a polynomial
 loss, \texttt{InverterFromKtHeuristic} is the contrapositive of
 $\mathtt{WeakOWF}\to\mathtt{MildlyHardKt}$ and
 \texttt{KtHeuristicFromInverter} is the contrapositive of
@@ -253,14 +253,14 @@ $E(\mathbb{F}_{7})$:
 \begin{itemize}
 \item Both hypothesis structures can hold together when every adversary is
   PPT; in that model both sides of the equivalence are false
-  (\texttt{ec7\allowbreak\_hypotheses\allowbreak\_hold\allowbreak\_both\allowbreak\_false}, lines 128--132).
+  (\texttt{ec7\allowbreak\_hypotheses\allowbreak\_hold\allowbreak\_both\allowbreak\_false}, lines 127--131).
 \item Both can hold when no adversary is PPT; in that model both sides are
-  true (\texttt{ec7\allowbreak\_hypotheses\allowbreak\_hold\allowbreak\_both\allowbreak\_true}, lines 134--138).
+  true (\texttt{ec7\allowbreak\_hypotheses\allowbreak\_hold\allowbreak\_both\allowbreak\_true}, lines 133--137).
 \item In the model where every inverter but no heuristic is PPT, the
   equivalence is false
-  (\texttt{ec7\allowbreak\_equivalence\allowbreak\_fails\allowbreak\_without\allowbreak\_hypotheses}, lines 124--126;
+  (\texttt{ec7\allowbreak\_equivalence\allowbreak\_fails\allowbreak\_without\allowbreak\_hypotheses}, lines 123--125;
   and in general \texttt{equivalence\allowbreak\_fails\allowbreak\_without\allowbreak\_hypotheses},
-  lines 115--117). It therefore cannot be proved without $R_{1}$ and $R_{2}$.
+  lines 114--116). It therefore cannot be proved without $R_{1}$ and $R_{2}$.
 \end{itemize}
 
 The hypotheses therefore carry most of the content of the asymptotic
@@ -284,16 +284,19 @@ by translating counts, thresholds and hypothesis structures (not by
 abstract PPT predicates of \texttt{PPTModel}; the lock cannot detect an
 error inside those primitives. The paper file and its SHA-256 are pinned in
 \texttt{truth-gate.lock.json}; the Truth gate workflow checks it with
-\texttt{scripts/verify\_truth\_gate.py --require-approved}.
+\texttt{scripts/verify\_truth\_gate.py --require-locked}.
 
 \section{Official CI certificate}
 
 The claims above are tied to official GitHub Actions runs on commit
-\path{0c8783ab7723cec52a519dcdb098bc3e339115e6} of
+\path{7f0ec0872d3a4044b319dfca61c4a401a1331f6d} of
 \href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt}{\texttt{BenFrohman/liu-pass-elliptic-curve-kt}},
-branch \texttt{main}, event \texttt{push}. Each of the following runs
-has \texttt{head\_sha} equal to that commit, status completed, and
-conclusion success:
+branch \texttt{main}, event \texttt{push}. Each of the runs listed
+below for that commit has \texttt{head\_sha} equal to that commit, status
+completed, and conclusion success. The Lake manifest row is the one
+exception: it records an earlier run on commit
+\path{0c8783ab7723cec52a519dcdb098bc3e339115e6}, as explained below the
+table.
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -301,36 +304,52 @@ conclusion success:
 Workflow & Run & Role \\
 \midrule
 Kernel certificate &
-  \href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/runs/46628490194}{46628490194} &
+  49871867106 &
   axioms, sorry scan, lean4checker \\
 Lake build &
-  \href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/runs/46628490218}{46628490218} &
+  49871866986 &
   \texttt{lake build}, no sorry in the log \\
 Lean header &
-  \href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/runs/46628490210}{46628490210} &
+  49871866954 &
   module headers \\
+Truth gate &
+  49871866989 &
+  \texttt{truth-gate.lock.json} \\
 Lake manifest &
-  \href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/runs/46628490230}{46628490230} &
+  \href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/runs/46628490230}{46628490230}
+  (commit \texttt{0c8783ab}) &
   pinned dependencies \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The SHA-256 of the repository's \texttt{lake-manifest.json} at that commit
-is
+The SHA-256 of the repository's \texttt{lake-manifest.json} at commit
+\path{7f0ec0872d3a4044b319dfca61c4a401a1331f6d} is
 \[
   \mathtt{3f7347e2b332a7a68ca01be88bb49dda8dfb69f6c7cdcd1957a9e6b94ac916c9}.
 \]
-The same digest appears in the kernel-certificate artifact (GitHub artifact
-digest
-\path{sha256:843ebc85735b402f3d2a529f9c66a4fdc003346f563da5f135c02a31ec8b701d}).
-The lake-manifest workflow artifact is JSON-equal to the repository file
-and differs only in whitespace. The kernel-certificate artifact reports:
-9 tracked \texttt{.lean} files, all built, 0 uncovered; sorry scan 0 hits
-and 0 ``declaration uses sorry'' warnings in the build log; 107 theorems in
-8 modules depending only on \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound} (or on no axioms); and lean4checker replaying 9 of 9
-modules with 0 failures. Coverage was obtained by enumerating every
+The same digest appears in the kernel-certificate artifact of that commit
+(GitHub artifact digest
+sha256:e54511d76b31dda3f18e4459305619c27d0038acc63414fcaba6f190f84c88de).
+\texttt{lake-manifest.json} is unchanged between commits
+\path{0c8783ab7723cec52a519dcdb098bc3e339115e6} and
+\path{7f0ec0872d3a4044b319dfca61c4a401a1331f6d}. The lake-manifest workflow
+runs on a push only when \texttt{lakefile.lean}, \texttt{lakefile.toml},
+\texttt{lean-toolchain} or the workflow file itself changes, so it was not
+run again on \path{7f0ec0872d3a4044b319dfca61c4a401a1331f6d}; run
+\href{https://github.com/BenFrohman/liu-pass-elliptic-curve-kt/actions/runs/46628490230}{46628490230}
+checked \texttt{lake-manifest.json} at commit
+\path{0c8783ab7723cec52a519dcdb098bc3e339115e6}, where its artifact was
+JSON-equal to the repository file and differed only in whitespace. The
+kernel-certificate artifact of commit
+\path{7f0ec0872d3a4044b319dfca61c4a401a1331f6d} reports:
+9 tracked \texttt{.lean} files, all built,
+0 uncovered; sorry scan 0 hits
+and 0 ``declaration uses sorry'' warnings in the build log;
+119 theorems in 8 modules depending only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (or on no
+axioms); and lean4checker replaying 9 modules with
+0 failures. Coverage was obtained by enumerating every
 tracked \texttt{.lean} file outside \texttt{.lake/}. The CI no-skip guard
 reported no skip, exclusion, or swallowed failure in the workflows and
 scripts. Certificates in this deposit are the official CI artifacts, not
