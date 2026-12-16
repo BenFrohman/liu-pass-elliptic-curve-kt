@@ -7,8 +7,8 @@ Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
 Checks: the paper files hash to the locked sha256 values and Semantics.lean names them; each
 locked quote occurs verbatim in the paper source; each paper-side definition and each Lean
 theorem exists; paper_claim never mentions formal_claim; intended_correspondence is not
-closed by Iff.rfl. Prints the approval status; with --require-approved it fails unless
-approved is true.
+closed by Iff.rfl. Prints the lock status; with --require-locked it fails unless
+locked is true.
 """
 import hashlib
 import json
@@ -60,11 +60,11 @@ elif "Iff.rfl" in c.group(1) or re.fullmatch(r"\s*(by\s+)?rfl\s*", c.group(1)):
 
 for e in errors:
     print("FAIL:", e)
-approved = lock.get("approved") is True
-print("truth gate status:", "APPROVED" if approved else "UNAPPROVED (awaiting the author)")
+locked = lock.get("locked") is True
+print("truth gate status:", "LOCKED (" + str(lock.get("locked_on")) + ")" if locked else "NOT LOCKED")
 if errors:
     sys.exit(1)
-if "--require-approved" in sys.argv and not approved:
-    print("FAIL: lock is not approved")
+if "--require-locked" in sys.argv and not locked:
+    print("FAIL: lock is not locked")
     sys.exit(1)
 print("truth gate consistency: OK")

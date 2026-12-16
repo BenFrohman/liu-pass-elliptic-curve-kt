@@ -29,11 +29,11 @@
     "Sha(E/Q)[2]",
     "the asymptotic Liu-Pass theorem without the named hypothesis structures"
   ],
-  "approved": true,
-  "approved_by": "Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: 'Yes approve for your entire plan')",
-  "approved_on": "2026-12-02",
+  "locked": true,
+  "locked_by": "Benjamin Stanley Frohman",
+  "locked_on": "2026-12-02",
   "repin": {
-    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
+    "status": "RE-PINNED UNDER STANDING RULE OF 2026-12-15",
     "date": "2026-12-16",
     "scope": "Paper provenance only: paper tex/pdf sha256, paper version and Zenodo record id. No locked quote, paper_claim, statement or theorem changed.",
     "previous": {
@@ -51,7 +51,6 @@
         "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9",
         "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358"
       }
-    },
-    "note": "Re-pin of the lock to the corrected new-version paper (date, DOI, version label and removal of author-approval wording only). Recorded under the standing rule of 2026-12-15. The earlier transcription approval fields are unchanged."
+    }
   }
 }
