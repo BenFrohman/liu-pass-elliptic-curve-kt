@@ -5,8 +5,8 @@
     "title": "A Lean 4 Formalization of a Liu–Pass-type Equivalence for the Algebraic Time-Bounded Complexity of E: y^2 = x^3 + x^2 - 12",
     "zenodo_draft": "25296383",
     "files": {
-      "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9",
-      "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358"
+      "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "6fa0778fab974e48c46c77754414aca307564a729e15f44f81f3735723235aea",
+      "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "c98a1be776bebcc0a4e77cafb44130065d91defa0e7ef326defde8d7fd96ab17"
     },
     "version": "1.1.2"
   },
@@ -48,8 +48,8 @@
       "version": "1.1.2",
       "zenodo_record": "25296383",
       "files": {
-        "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9",
-        "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358"
+        "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "6fa0778fab974e48c46c77754414aca307564a729e15f44f81f3735723235aea",
+        "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "c98a1be776bebcc0a4e77cafb44130065d91defa0e7ef326defde8d7fd96ab17"
       }
     }
   }

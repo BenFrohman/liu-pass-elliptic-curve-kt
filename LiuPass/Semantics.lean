@@ -14,9 +14,9 @@ The semantics lock between the paper and the Lean development.
 Paper (Zenodo record 25296383, version 1.1.2):
 
 * `paper/Frohman-LiuPass-algebraic-Kt-formalization.tex`, sha256
-  `b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9`;
+  `6fa0778fab974e48c46c77754414aca307564a729e15f44f81f3735723235aea`;
 * `paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf`, sha256
-  `42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358`.
+  `c98a1be776bebcc0a4e77cafb44130065d91defa0e7ef326defde8d7fd96ab17`.
 
 `paper_claim` transcribes Theorem 1 (Section 2) and Theorem 3 (Section 3) of the paper, with
 every hypothesis explicit, using its own definitions in `LiuPass.Semantics.Paper`, written
