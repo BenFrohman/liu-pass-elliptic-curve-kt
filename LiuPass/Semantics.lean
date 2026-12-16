@@ -11,12 +11,12 @@ import LiuPass.Asymptotic
 
 The semantics lock between the paper and the Lean development.
 
-Paper (Zenodo draft 24732147, version 1.1.1):
+Paper (Zenodo record 25296383, version 1.1.2):
 
 * `paper/Frohman-LiuPass-algebraic-Kt-formalization.tex`, sha256
-  `9812c54014647b3cf1243969bc2290927a04b5452ec679e945df4952f0c08e0d`;
+  `b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9`;
 * `paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf`, sha256
-  `d2f8c052051ec06ea96b1aeeb5f420253599fa2cc124824cfe85167493bb800e`.
+  `42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358`.
 
 `paper_claim` transcribes Theorem 1 (Section 2) and Theorem 3 (Section 3) of the paper, with
 every hypothesis explicit, using its own definitions in `LiuPass.Semantics.Paper`, written
@@ -48,7 +48,7 @@ Reading of the paper's words where the prose is not formal (recorded for the aut
   all `n ≥ n₀`.
 
 **Approved** by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your entire
-plan"); `truth-gate.lock.json` has `"approved": true`. Paper version 1.1.1.
+plan"); `truth-gate.lock.json` has `"approved": true`. Paper version 1.1.2.
 -/
 
 namespace LiuPass.Semantics

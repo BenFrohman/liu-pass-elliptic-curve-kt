@@ -3,12 +3,12 @@
   "lock_file": "LiuPass/Semantics.lean",
   "paper": {
     "title": "A Lean 4 Formalization of a Liu–Pass-type Equivalence for the Algebraic Time-Bounded Complexity of E: y^2 = x^3 + x^2 - 12",
-    "zenodo_draft": "24732147",
+    "zenodo_draft": "25296383",
     "files": {
-      "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "9812c54014647b3cf1243969bc2290927a04b5452ec679e945df4952f0c08e0d",
-      "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "d2f8c052051ec06ea96b1aeeb5f420253599fa2cc124824cfe85167493bb800e"
+      "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9",
+      "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358"
     },
-    "version": "1.1.1"
+    "version": "1.1.2"
   },
   "locked_statements": {
     "Theorem 1 (Section 2)": {
@@ -31,5 +31,27 @@
   ],
   "approved": true,
   "approved_by": "Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: 'Yes approve for your entire plan')",
-  "approved_on": "2026-12-02"
+  "approved_on": "2026-12-02",
+  "repin": {
+    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
+    "date": "2026-12-16",
+    "scope": "Paper provenance only: paper tex/pdf sha256, paper version and Zenodo record id. No locked quote, paper_claim, statement or theorem changed.",
+    "previous": {
+      "version": "1.1.1",
+      "zenodo_record": "24732147",
+      "files": {
+        "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "9812c54014647b3cf1243969bc2290927a04b5452ec679e945df4952f0c08e0d",
+        "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "d2f8c052051ec06ea96b1aeeb5f420253599fa2cc124824cfe85167493bb800e"
+      }
+    },
+    "new": {
+      "version": "1.1.2",
+      "zenodo_record": "25296383",
+      "files": {
+        "paper/Frohman-LiuPass-algebraic-Kt-formalization.tex": "b6182bc3840189a870f14e54ed4e17a2ad2008f7d19df48a7f5c9e8729d1bfd9",
+        "paper/Frohman-LiuPass-algebraic-Kt-formalization.pdf": "42f81b924f74c0127acc40334477bcfc7dff0f8dd6070b15fc732b9a1f9d7358"
+      }
+    },
+    "note": "Re-pin of the lock to the corrected new-version paper (date, DOI, version label and removal of author-approval wording only). Recorded under the standing rule of 2026-12-15. The earlier transcription approval fields are unchanged."
+  }
 }
