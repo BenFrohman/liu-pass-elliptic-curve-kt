@@ -12,7 +12,6 @@ mildly hard on average" is due to Yanyi Liu and Rafael Pass, *On One-way Functio
 Kolmogorov Complexity*, FOCS 2020 ([arXiv:2009.11514](https://arxiv.org/abs/2009.11514)).
 This repository claims only the Lean formalization below, not the theorem.
 
-**No claim is made that one-way functions exist, or about P versus NP.**
 
 ## What is proved
 
@@ -34,8 +33,8 @@ equivalence is false without the closure hypotheses.
 
 ### 2. Asymptotic statement, conditional on named hypotheses (`LiuPass/Asymptotic.lean`)
 
-**Mathlib does not yet contain HILL (OWF ⇒ PRG), weak-to-strong amplification, or PPT
-ensembles; this file formalizes the statement conditional on them.**
+Mathlib does not yet contain HILL (OWF ⇒ PRG), weak-to-strong amplification, or PPT
+ensembles; this file formalizes the statement conditional on them.
 
 Families indexed by the security parameter `n`, an explicit `PPTModel` (which randomized
 inverters / `Kᵗ` heuristics count as PPT), `Negligible` and polynomial bounds as real-valued
