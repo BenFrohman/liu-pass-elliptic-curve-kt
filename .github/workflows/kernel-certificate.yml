@@ -60,52 +60,79 @@ jobs:
       - name: '#print axioms (collectAxioms) for every theorem in the built modules'
         run: |
           set -o pipefail
-          python3 certificates/tools/gen_audit.py cert-out/KernelCertificateAudit.lean cert-out/modules.txt
-          lake env lean cert-out/KernelCertificateAudit.lean > cert-out/axioms.raw.txt 2>&1 || { cat cert-out/axioms.raw.txt; exit 1; }
+          python3 certificates/tools/gen_audit.py /tmp/KernelCertificateAudit.lean cert-out/modules.txt
+          lake env lean /tmp/KernelCertificateAudit.lean > cert-out/axioms.raw.txt 2>&1 || { cat cert-out/axioms.raw.txt; exit 1; }
           python3 certificates/tools/check_audit.py cert-out/axioms.raw.txt > cert-out/axioms.txt || { tail -50 cert-out/axioms.txt; exit 1; }
           tail -1 cert-out/axioms.txt
-      - name: External kernel re-check of every module (leanchecker / lean4checker, one module per run)
-        # The stock checker treats its argument as a module-name prefix and replays every matching
-        # module in parallel, which runs out of memory on a root module that imports the whole
-        # library. We therefore run the checker's own source with the single change
-        # `target.isPrefixOf m` -> `target == m`, once per module, sequentially.
+      - name: Stock lean4checker replay and source-module coverage gate
+        # Stock, unmodified checker (leanchecker shipped with the toolchain, or the official
+        # lean4checker release tag), run with -v. Every Lean source module is replayed, then
+        # the replay-coverage gate fails the job unless every one of them was replayed.
         run: |
           set -o pipefail
+          VER="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
           LEANBIN="$(dirname "$(elan which lean)")"
           PREFIX="$(dirname "$LEANBIN")"
-          VER="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
-          if [ -f "$PREFIX/src/lean/LeanChecker.lean" ]; then
-            sed 's/target\.isPrefixOf m/target == m/' "$PREFIX/src/lean/LeanChecker.lean" > /tmp/LeanCheckerExact.lean
-            echo "checker: leanchecker source shipped with $VER (src/lean/LeanChecker.lean), prefix match -> exact match, run with lean --run" > cert-out/leanchecker.txt
-            # diff exits 1 when the patch changed the file; keep it inside `if` so bash -e and pipefail
-            # do not abort the step. A no-op patch fails the job.
-            if diff "$PREFIX/src/lean/LeanChecker.lean" /tmp/LeanCheckerExact.lean | sed 's/^/  patch: /' >> cert-out/leanchecker.txt; then
-              echo "FAIL: exact-match patch did not change /tmp/LeanCheckerExact.lean" | tee -a cert-out/leanchecker.txt
-              exit 1
-            fi
-            check() { lake env lean --run /tmp/LeanCheckerExact.lean -v "$1"; }
+          : > cert-out/lean4checker-stock.txt
+          if [ -x "$PREFIX/bin/leanchecker" ]; then
+            echo "checker: stock leanchecker shipped with $VER" | tee -a cert-out/lean4checker-stock.txt
+            check() { lake env leanchecker -v "$1"; }
           elif git ls-remote --exit-code --tags https://github.com/leanprover/lean4checker "refs/tags/$VER" >/dev/null; then
-            git clone -q --depth 1 --branch "$VER" https://github.com/leanprover/lean4checker /tmp/lean4checker
-            cp /tmp/lean4checker/Main.lean /tmp/Main.orig.lean
-            sed -i 's/target\.isPrefixOf m/target == m/' /tmp/lean4checker/Main.lean
-            (cd /tmp/lean4checker && lake build lean4checker)
-            echo "checker: lean4checker tag $VER ($(git -C /tmp/lean4checker rev-parse HEAD)), Main.lean prefix match -> exact match" > cert-out/leanchecker.txt
-            # diff exits 1 when the patch changed the file; keep it inside `if` so bash -e and pipefail
-            # do not abort the step. A no-op patch fails the job.
-            if diff /tmp/Main.orig.lean /tmp/lean4checker/Main.lean | sed 's/^/  patch: /' >> cert-out/leanchecker.txt; then
-              echo "FAIL: exact-match patch did not change /tmp/lean4checker/Main.lean" | tee -a cert-out/leanchecker.txt
-              exit 1
-            fi
-            check() { lake env /tmp/lean4checker/.lake/build/bin/lean4checker -v "$1"; }
+            rm -rf /tmp/lean4checker-stock
+            git clone -q --depth 1 --branch "$VER" https://github.com/leanprover/lean4checker /tmp/lean4checker-stock
+            (cd /tmp/lean4checker-stock && lake build lean4checker)
+            echo "checker: stock lean4checker tag $VER ($(git -C /tmp/lean4checker-stock rev-parse HEAD)), unpatched" | tee -a cert-out/lean4checker-stock.txt
+            check() { lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$1"; }
           else
-            echo "NOT RUN: toolchain $VER ships no leanchecker and lean4checker has no tag $VER" | tee cert-out/leanchecker.txt; exit 1
+            echo "FAIL: no stock leanchecker or lean4checker for toolchain $VER" | tee -a cert-out/lean4checker-stock.txt
+            exit 1
           fi
+          python3 - <<'PY' > cert-out/source-modules.txt
+          import pathlib
+          root = pathlib.Path(".").resolve()
+          mods = []
+          for p in root.rglob("*.lean"):
+              rel = p.relative_to(root)
+              if any(part.startswith(".") for part in rel.parts):
+                  continue
+              if rel.name == "lakefile.lean":
+                  continue
+              mods.append(".".join(rel.with_suffix("").parts))
+          print("\n".join(sorted(mods)))
+          PY
+          # Build every source module so a file outside the default targets still has an .olean to replay.
+          # A source file that is not a Lake target (for example a CI audit script) is compiled
+          # directly to the same .olean path Lake would use.
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          root = pathlib.Path(".").resolve()
+          files = {}
+          for p in root.rglob("*.lean"):
+              rel = p.relative_to(root)
+              if any(part.startswith(".") for part in rel.parts) or rel.name == "lakefile.lean":
+                  continue
+              files[".".join(rel.with_suffix("").parts)] = rel
+          for m in sorted(files):
+              if subprocess.run(["lake", "build", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                  print(f"built with lake: {m}")
+                  continue
+              rel = files[m]
+              libdir = next((d for d in (".lake/build/lib/lean", ".lake/build/lib", "build/lib") if pathlib.Path(d).is_dir()), ".lake/build/lib/lean")
+              out = pathlib.Path(libdir) / rel.with_suffix(".olean")
+              out.parent.mkdir(parents=True, exist_ok=True)
+              r = subprocess.run(["lake", "env", "lean", "-o", str(out), str(rel)])
+              if r.returncode != 0:
+                  print(f"FAIL: could not build source module {m}")
+                  sys.exit(1)
+              print(f"compiled directly: {m}")
+          PY
           while read -r m; do
             [ -n "$m" ] || continue
-            if out=$(check "$m" 2>&1); then echo "$m: OK ($(echo "$out" | grep -c '^replaying') module replayed)"; else echo "$m: FAILED"; echo "$out" | tail -20; fi
-          done < cert-out/modules.txt | tee -a cert-out/leanchecker.txt
-          if grep -q ': FAILED$' cert-out/leanchecker.txt; then exit 1; fi
-          echo "RESULT: $(grep -c ': OK (' cert-out/leanchecker.txt) of $(grep -c . cert-out/modules.txt) modules replayed through the kernel, 0 failures" | tee -a cert-out/leanchecker.txt
+            echo "=== stock replay $m ===" | tee -a cert-out/lean4checker-stock.txt
+            check "$m" 2>&1 | tee -a cert-out/lean4checker-stock.txt
+          done < cert-out/source-modules.txt
+          python3 ci/lean_replay_coverage.py . cert-out/lean4checker-stock.txt | tee cert-out/replay-coverage.txt
+
       - name: Upload certificate files
         if: always()
         uses: actions/upload-artifact@v4
